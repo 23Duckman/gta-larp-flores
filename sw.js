@@ -1,3 +1,26 @@
+// LF-RETRY: a request the network broke is tried again (after 1, 2, 4 and 8 s); stops at once when the page ends the load
+const lfFetch = self.fetch.bind(self);
+const lfPause = (n) => new Promise((done) => setTimeout(done, 1000 * 2 ** n));
+self.fetch = async (input, init) => {
+  for (let n = 0; ; n++) {
+    try { return await lfFetch(input, init); } catch (e) {
+      const stop = init && ((init.signal && init.signal.aborted) || init.cache === 'only-if-cached');
+      if (stop || n >= 4 || !(e instanceof TypeError) || typeof input !== 'string' && !(input instanceof URL)) throw e;
+      await lfPause(n);
+    }
+  }
+};
+// a range read is handed on only when all its bytes are here, so a break in the middle is tried again too
+async function lfRange(url, range) {
+  for (let n = 0; ; n++) {
+    const r = await fetch(url, { headers: { Range: range } });
+    if (r.status !== 206) return r;
+    try { return new Response(await r.arrayBuffer(), { status: r.status, statusText: r.statusText, headers: r.headers }); } catch (e) {
+      if (n >= 4) throw e;
+      await lfPause(n);
+    }
+  }
+}
 // The game's data cache. Serves the game's binaries and the files of
 // wasm-manifest.json from Cache Storage, keyed by each file's sha1, and answers the fetch backend's range reads from the
 // cached copy. A file not yet cached is fetched whole once (Brotli at transport where the host has it) and its reads wait
@@ -1009,11 +1032,22 @@ async function fetchWhole(key, entry, url, load = loads.get(key)) {
   const stream = new ReadableStream({
     async pull(controller) {
       while (bodies.length) {
-        const reader = bodies[0].getReader();
-        for (;;) {
-          const { done, value } = await reader.read();
-          if (done) break;
-          controller.enqueue(value);
+        const part = entry.parts[entry.parts.length - bodies.length];   // LF-RETRY: a part that breaks off goes on from its last byte
+        let reader = bodies[0].getReader();
+        for (let got = 0, tries = 0; got < part.size;) {
+          try {
+            const { done, value } = await reader.read();
+            if (done) throw new TypeError('network error');
+            controller.enqueue(value);
+            got += value.byteLength;
+            tries = 0;
+          } catch (e) {
+            if (tries++ >= 5 || (load && load.abort && load.abort.signal.aborted)) throw e;
+            await lfPause(tries - 1);
+            const more = await fetch(new URL(part.url, scope).href + '?v=' + part.sha1, stoppable({ cache: 'no-store', headers: { Range: 'bytes=' + got + '-' } }));
+            if (more.status !== 206) throw e;
+            reader = more.body.getReader();
+          }
         }
         bodies.shift();
       }
@@ -1452,7 +1486,7 @@ async function cachedResponse(cache, key) {
 // collapsed URL (the fetch backend asks for <dir>//<name>), so a host and the browser cache see one URL per file, and by its
 // versioned one (<url>?v=<sha1>, the cache key its whole-file load asks for): a read that falls back to the network never asks
 // for the bare URL, which a newer deployment may answer with its own bytes
-const toNetwork = (url, range) => fetch(url, range ? { headers: { Range: range } } : {});
+const toNetwork = (url, range) => (range ? lfRange(url, range) : fetch(url, {}));
 
 // (a warm boot still read pakchunk1's mount ranges from the network) a range read of a file that is not in
 // the cache yet is stored as <key>&bytes=a-b, and a later range inside a stored one is answered from it

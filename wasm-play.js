@@ -262,7 +262,7 @@ const errorCards = {
   'abort': 'The game stopped with an error.',
   // UE-411928: the download's connection went away (the card said only "The game could not start: TypeError: Failed to fetch").
   // The data cache keeps what arrived and loads the rest on the next load (sw.js retryBroken, RESUME)
-  'network': 'The connection to the game server was lost while the game was downloading. Reload to continue the download.',
+  'network': 'The connection to the game server was lost while the game was downloading. The page continues the download by itself as soon as the connection is back.',
   // a game code file that differs from wasm-cache.json (wasm-loader.js onMismatch); the detail names the file and both sha1s
   'mismatch': 'The game files on this site do not match their list, so the game was not started. Reload the page; if this repeats, the site has an incomplete or mixed upload.',
 };
@@ -296,7 +296,21 @@ function noteDeviceLost() {
     sessionStorage.setItem(deviceLostKey, JSON.stringify({ count: (Number(before.count) || 0) + 1, at: Date.now() }));
   } catch (e) { /* storage off */ }
 }
+// LF-RETRY: after a lost connection the page loads itself again and goes on from what is stored, at most 6 times in 15 minutes
+function lfResume() {
+  if (lfResume.on) return;
+  lfResume.on = true;
+  try {
+    const key = 'lf.resume', now = Date.now(), past = JSON.parse(sessionStorage.getItem(key) || '[]').filter((t) => now - t < 900000);
+    if (past.length >= 6) return;
+    sessionStorage.setItem(key, JSON.stringify([...past, now]));
+    console.log('PAGE LF_RESUME ' + (past.length + 1));
+    const again = () => fetch('robots.txt?lf=' + Date.now(), { cache: 'no-store' }).then((r) => { if (!r.ok) throw r; location.reload(); }).catch(() => setTimeout(again, 4000));
+    setTimeout(again, 4000);   // only once the site answers again
+  } catch (e) { /* storage off: the player reloads */ }
+}
 function failKind(kind, detail) {
+  if (kind === 'network') lfResume();
   if (kind === 'device-lost') noteDeviceLost();
   if (failed || recovering) return;
   const ios = kind === 'out-of-memory' && !!window.ueProfile && window.ueProfile.name === 'ios';
