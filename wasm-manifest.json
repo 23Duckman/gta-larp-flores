@@ -1,0 +1,21 @@
+[
+  {"path": "/Engine/Config/StagedBuild_LasFlores.ini", "url": "Engine/Config/StagedBuild_LasFlores.ini", "size": 3, "sha1": "57218c316b6921e2cd61027a2387edc31a2d9471"},
+  {"path": "/Engine/Content/Renderer/TessellationTable.bin", "url": "Engine/Content/Renderer/TessellationTable.bin", "size": 259568, "sha1": "3a3402ca2d3531ab8352c818ea1181288bd78c72"},
+  {"path": "/Engine/GlobalShaderCache-SP_WEBGPU_ES3_1_DEFERRED.bin", "url": "Engine/GlobalShaderCache-SP_WEBGPU_ES3_1_DEFERRED.bin", "size": 818266, "sha1": "9e8597f866801fd08b853f6f51245470d97f9a42", "tier": "deferred"},
+  {"path": "/LasFlores/Content/Paks/LasFlores-Wasm.pak", "url": "LasFlores/Content/Paks/LasFlores-Wasm.pak", "size": 9899090, "sha1": "3ff426bf585878f662e880887c31aba2b7a3ba6e"},
+  {"path": "/LasFlores/Content/Paks/LasFlores-Wasm.ucas", "url": "LasFlores/Content/Paks/LasFlores-Wasm.ucas", "size": 94365648, "sha1": "bd68ffff9969aa6a243b21cb27ae4753b183e3ae"},
+  {"path": "/LasFlores/Content/Paks/LasFlores-Wasm.utoc", "url": "LasFlores/Content/Paks/LasFlores-Wasm.utoc", "size": 834016, "sha1": "53745b9cce665b515b54fae865cf608aff7cd94b"},
+  {"path": "/LasFlores/Content/Paks/LasFlores-Wasm_s1.ucas", "url": "LasFlores/Content/Paks/LasFlores-Wasm_s1.ucas", "size": 92795008, "sha1": "aade8276aca3cba15aea01e0098bd7392f23e023"},
+  {"path": "/LasFlores/Content/Paks/LasFlores-Wasm_s2.ucas", "url": "LasFlores/Content/Paks/LasFlores-Wasm_s2.ucas", "size": 94322256, "sha1": "14f2320fdc9ca0adf589a5503ae32bd8fc88b7a2"},
+  {"path": "/LasFlores/Content/Paks/LasFlores-Wasm_s3.ucas", "url": "LasFlores/Content/Paks/LasFlores-Wasm_s3.ucas", "size": 93952752, "sha1": "0980802397036fed190b673c61063bf51b16eeda"},
+  {"path": "/LasFlores/Content/Paks/LasFlores-Wasm_s4.ucas", "url": "LasFlores/Content/Paks/LasFlores-Wasm_s4.ucas", "size": 94319296, "sha1": "43e1b320a1db6aa560697b9a6f75fc289c20aa9e"},
+  {"path": "/LasFlores/Content/Paks/LasFlores-Wasm_s5.ucas", "url": "LasFlores/Content/Paks/LasFlores-Wasm_s5.ucas", "size": 93177456, "sha1": "67da45136f52ae3136eb073df764e1ede5441c6b"},
+  {"path": "/LasFlores/Content/Paks/LasFlores-Wasm_s6.ucas", "url": "LasFlores/Content/Paks/LasFlores-Wasm_s6.ucas", "size": 94038928, "sha1": "6690afe72a9a2bfc3e1ff7c307dae0a9499f1a0a"},
+  {"path": "/LasFlores/Content/Paks/LasFlores-Wasm_s7.ucas", "url": "LasFlores/Content/Paks/LasFlores-Wasm_s7.ucas", "size": 17829952, "sha1": "c86a64b2cb35cbdd7ba03ba7fc33041ff6c8f922"},
+  {"path": "/LasFlores/Content/Paks/global.ucas", "url": "LasFlores/Content/Paks/global.ucas", "size": 16, "sha1": "e129f27c5103bc5cc44bcdf0a15e160d445066ff"},
+  {"path": "/LasFlores/Content/Paks/global.utoc", "url": "LasFlores/Content/Paks/global.utoc", "size": 206, "sha1": "98452af80206bca58309f619e016bd6467bef0d3"},
+  {"path": "/LasFlores/Content/ShaderArchive-Global-SF_WEBGPU_ES3_1_DEFERRED-SP_WEBGPU_ES3_1_DEFERRED.ushaderbytecode", "url": "LasFlores/Content/ShaderArchive-Global-SF_WEBGPU_ES3_1_DEFERRED-SP_WEBGPU_ES3_1_DEFERRED.ushaderbytecode", "size": 5518763, "sha1": "37b66e45fa19fcf266164885683f0afad3b06133", "tier": "deferred"},
+  {"path": "/LasFlores/Content/ShaderArchive-LasFlores-SF_WEBGPU_ES3_1_DEFERRED-SP_WEBGPU_ES3_1_DEFERRED.ushaderbytecode", "url": "LasFlores/Content/ShaderArchive-LasFlores-SF_WEBGPU_ES3_1_DEFERRED-SP_WEBGPU_ES3_1_DEFERRED.ushaderbytecode", "size": 1949364, "sha1": "e019e741f9f615a5be59d1700ceb34e24eb2c915", "tier": "deferred"},
+  {"path": "/LasFlores/Content/ShaderTypeInfo-Global-SF_WEBGPU_ES3_1_DEFERRED-SP_WEBGPU_ES3_1_DEFERRED.stinfo", "url": "LasFlores/Content/ShaderTypeInfo-Global-SF_WEBGPU_ES3_1_DEFERRED-SP_WEBGPU_ES3_1_DEFERRED.stinfo", "size": 22476, "sha1": "224558ad1e7a13f6ad90b6725e8813283d4834c8", "tier": "deferred"},
+  {"path": "/LasFlores/Content/ShaderTypeInfo-LasFlores-SF_WEBGPU_ES3_1_DEFERRED-SP_WEBGPU_ES3_1_DEFERRED.stinfo", "url": "LasFlores/Content/ShaderTypeInfo-LasFlores-SF_WEBGPU_ES3_1_DEFERRED-SP_WEBGPU_ES3_1_DEFERRED.stinfo", "size": 8212, "sha1": "0105e15ced483fb432040fbcd2369403366e8682", "tier": "deferred"}
+]

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://23duckman.github.io/gta-larp-flores/sitemap.xml
